@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>February للعطور</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        :root {
+            --primary-color: #000;
+            --secondary-color: #fff;
+            --accent-color: #FFD700; /* Gold */
+            --text-color: #f0f0f0;
+            --dark-text-color: #333;
+            --font-family: 'Cairo', sans-serif;
+            --transition-speed: 0.5s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: rtl; /* Ensure RTL */
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header (Hero Section) */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--secondary-color);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn.files.salla.network/homepage/662084804/297a2436-1066-4f49-8293-18800823a5c7.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            z-index: -1;
+            transform: translateZ(0); /* For Safari fix */
+            transition: transform 0.1s linear;
+        }
+
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-size: contain; /* Ensure full image on mobile */
+                background-color: var(--primary-color); /* Fallback for transparency */
+                background-position: center top; /* Adjust position for mobile */
+            }
+        }
+
+        .hero .logo {
+            width: 150px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+            animation: fadeIn 2s ease-out;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            animation: slideUp 1.5s ease-out;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 2.5s ease-out;
+            z-index: 1;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        .scroll-down:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .scroll-down::after {
+            content: ' ';
+            border: solid var(--accent-color);
+            border-width: 0 2px 2px 0;
+            display: inline-block;
+            padding: 4px;
+            transform: rotate(45deg);
+            margin-top: 5px;
+        }
+
+        /* General Section Styling */
+        .section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .section:nth-child(even) {
+             background-color: #1a1a1a;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            width: 100%; /* Ensure it takes full width in flex context */
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* Product Display Sections - Full Screen Image & Content */
+        .product-display {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .product-image-fullscreen {
+            position: sticky; /* Make it sticky */
+            top: 0; /* Stick to the top */
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            z-index: 0; /* Lower z-index for content to scroll over it */
+        }
+
+        .product-image-fullscreen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+            z-index: -1;
+        }
+
+
+        .product-image-fullscreen h3 {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-image-fullscreen p {
+            font-size: 1.8rem;
+            max-width: 80%;
+            margin-bottom: 2rem;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Class to fade out text */
+        .product-image-fullscreen.fade-out h3,
+        .product-image-fullscreen.fade-out p {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+
+
+        .product-content-details {
+            position: relative;
+            background-color: var(--primary-color);
+            z-index: 1; /* Higher z-index to appear over sticky image */
+            padding: 100px 0;
+            transform: translateY(0); /* Initial position */
+            transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+            opacity: 1;
+            min-height: 100vh; /* Ensure content is tall enough to scroll */
+            display: flex;
+            align-items: center;
+        }
+
+        /* Hide details initially and reveal on scroll */
+        .product-content-details:not(.visible) {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .product-content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border-left: 3px solid var(--accent-color);
+            text-align: right;
+        }
+
+        .product-content-wrapper h3 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-content-wrapper p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .aroma-pyramid {
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding-top: 1.5rem;
+        }
+
+        .aroma-pyramid h4 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .aroma-pyramid ul {
+            list-style: none;
+        }
+
+        .aroma-pyramid ul li {
+            margin-bottom: 0.5rem;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        .aroma-pyramid ul li::before {
+            content: '•';
+            color: var(--accent-color);
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            background-color: var(--primary-color);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .contact-form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .contact-form-wrapper h2 {
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            font-size: 2.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 300;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"] {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: var(--secondary-color);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group input[type="tel"]:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .submit-button {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), transform 0.3s ease, box-shadow var(--transition-speed);
+            margin-top: 1.5rem;
+        }
+
+        .submit-button:hover {
+            background-color: darken(var(--accent-color), 10%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: #0d0d0d;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .product-image-fullscreen h3 {
+                font-size: 2.8rem;
+            }
+            .product-image-fullscreen p {
+                font-size: 1.4rem;
+            }
+            .product-content-wrapper {
+                padding: 2rem;
+            }
+            .product-content-wrapper h3 {
+                font-size: 2rem;
+            }
+             .contact-form-wrapper {
+                margin: 0 1.5rem;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero .logo {
+                width: 120px;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .product-image-fullscreen h3 {
+                font-size: 2rem;
+            }
+            .product-image-fullscreen p {
+                font-size: 1.2rem;
+            }
+            .product-content-wrapper h3 {
+                font-size: 1.8rem;
+            }
+            .product-content-wrapper p {
+                font-size: 1rem;
+            }
+            .form-group input {
+                padding: 0.8rem;
+            }
+            .submit-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-bg"></div>
+        <img src="https://cdn.files.salla.network/theme/662084804/3a631ee9-a44c-468e-883d-3fc7cec17980.webp" alt="February للعطور Logo" class="logo" data-aos="fade-in">
+        <h1 data-aos="fade-up" data-aos-delay="500">February للعطور</h1>
+        <p data-aos="fade-up" data-aos-delay="1000">أناقة تتجاوز الزمن، وعبير يلامس الروح.</p>
+        <a href="#product-f1" class="scroll-down"></a>
+    </header>
+
+    <!-- Products Display with Full Screen Image & Content -->
+    <section class="products-container">
+
+        <!-- Product F1 -->
+        <div class="product-display" id="product-f1">
+            <div class="product-image-fullscreen" data-bg="https://cdn.salla.sa/nErxbK/0939fce2-3f89-47fd-91e0-6ecc0760f682-1000x1000-RVKSQzpoXCAN9qLgN3MHdYc2mTwwmbM3BmmUOgfQ.jpg">
+                <h3>عطر F1</h3>
+                <p>رمز الفخامة والسرعة</p>
+            </div>
+            <div class="product-content-details">
+                <div class="container">
+                    <div class="product-content-wrapper" data-aos="fade-up">
+                        <h3>عطر F1 من "عطور فبراير" | رمز الفخامة والسرعة</h3>
+                        <p>اخطُف الأنظار وتصدر المشهد مع عطر F1، العطر الذي يجسد التوازن المثالي بين القوة والنعومة، ليكون خيارك الأول في اللحظات التي تتطلب حضوراً استثنائياً.</p>
+                        <div class="aroma-pyramid">
+                            <h4>الهرم العطري:</h4>
+                            <ul>
+                                <li>الافتتاحية: توت العليق، الزعفران، الزعتر البري</li>
+                                <li>القلب: اللبان، الياسمين</li>
+                                <li>القاعدة: الجلود، جلد الغزال، الأخشاب، العنبر، الهيل</li>
+                            </ul>
+                            <p>يجمع بين جرأة الجلود وانتعاش الفواكه بثبات عالٍ وفوحان يسبق خطوتك.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product F2 -->
+        <div class="product-display" id="product-f2">
+            <div class="product-image-fullscreen" data-bg="https://cdn.salla.sa/nErxbK/0b667d1d-0c08-4b8f-a7ea-2b19529370c7-1000x1000-oCRSIXMxFZtPwSayPDZcTOJMRYMGZngVrp4BREjl.jpg">
+                <h3>عطر F2</h3>
+                <p>سحر الغموض وجاذبية التناقض</p>
+            </div>
+            <div class="product-content-details">
+                <div class="container">
+                    <div class="product-content-wrapper" data-aos="fade-up">
+                        <h3>عطر F2 من "عطور فبراير" | سحر الغموض وجاذبية التناقض</h3>
+                        <p>عطر F2 هو تجسيد للأناقة الجريئة التي تجمع بين الانتعاش الفاكهي والعمق الشرقي.</p>
+                        <div class="aroma-pyramid">
+                            <h4>الهرم العطري:</h4>
+                            <ul>
+                                <li>الافتتاحية: باشون فروت، فواكه، زعفران، ورد تركي</li>
+                                <li>القلب: عود، جاوي، باتشولي إندونيسي</li>
+                                <li>القاعدة: جلود، أكيغالاوود، عنبر، فانيليا، لابدانوم</li>
+                            </ul>
+                            <p>مثالي للمناسبات الكبرى والحضور الطاغي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product F3 -->
+        <div class="product-display" id="product-f3">
+            <div class="product-image-fullscreen" data-bg="https://cdn.salla.sa/nErxbK/23dfefa3-e608-4d60-ad99-c6ee43299653-1000x1000-R1kvzvfIfTEhk5QPicRJXvkgQUWRQjfzAYmKFpKI.jpg">
+                <h3>عطر F3</h3>
+                <p>رقة الكراميل وعنفوان الباشن فروت</p>
+            </div>
+            <div class="product-content-details">
+                <div class="container">
+                    <div class="product-content-wrapper" data-aos="fade-up">
+                        <h3>عطر F3 من "عطور فبراير" | رقة الكراميل وعنفوان الباشن فروت</h3>
+                        <p>سيمفونية أنثوية تجمع بين الفواكه والدفء الشرقي.</p>
+                        <div class="aroma-pyramid">
+                            <h4>الهرم العطري:</h4>
+                            <ul>
+                                <li>الافتتاحية: برغموت، باشن فروت، خوخ</li>
+                                <li>القلب: ياسمين، إبرة الراعي، كراميل</li>
+                                <li>القاعدة: باتشولي، عنبر مدغشقري، مسك أبيض</li>
+                            </ul>
+                            <p>عطر ناعم بثبات ملكي وجاذبية لا تقاوم.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product F4 -->
+        <div class="product-display" id="product-f4">
+            <div class="product-image-fullscreen" data-bg="https://cdn.salla.sa/nErxbK/031434ad-df94-4341-8137-f10cefe71fdb-1000x1000-Ubjbm6uzjGG0KlBDWdSiedYX8EztncQhqrEFSeIC.jpg">
+                <h3>عطر F4</h3>
+                <p>توازن الطبيعة ونقاء المسك</p>
+            </div>
+            <div class="product-content-details">
+                <div class="container">
+                    <div class="product-content-wrapper" 
